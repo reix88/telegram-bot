@@ -87,6 +87,10 @@ function decode(text, format) {
 
 const FORMAT_LABELS = { binary: 'Binary', hex: 'HEX', base64: 'Base64', morse: 'Morse', rot13: 'ROT13' };
 
+function escapeHtml(s) {
+    return s.replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
+}
+
 function formatKeyboard(action) {
     return {
         inline_keyboard: [
@@ -124,7 +128,7 @@ function log(msg, extra) {
 
 bot.getMe().then(me => console.log(`Bot started: @${me.username}`));
 
-bot.onText(/\/start/, (msg) => {
+bot.onText(/^\/start\b/, (msg) => {
     const name = msg.from.first_name ?? 'друг';
     bot.sendMessage(msg.chat.id,
         `Привет, ${name}!\n\nЯ бот-энкодер. Умею переводить текст в разные форматы и обратно:\nBinary, HEX, Base64, Morse, ROT13\n\n/help — список команд`
@@ -132,7 +136,7 @@ bot.onText(/\/start/, (msg) => {
     log(msg);
 });
 
-bot.onText(/\/help/, (msg) => {
+bot.onText(/^\/help\b/, (msg) => {
     const text =
         `Команды:\n` +
         `/encode <текст> — закодировать\n` +
@@ -144,7 +148,7 @@ bot.onText(/\/help/, (msg) => {
     log(msg);
 });
 
-bot.onText(/\/encode (.+)/, (msg, match) => {
+bot.onText(/^\/encode (.+)/, (msg, match) => {
     const chatId = msg.chat.id;
     const text = match[1];
     userState[chatId] = { text, action: 'encode' };
@@ -154,7 +158,7 @@ bot.onText(/\/encode (.+)/, (msg, match) => {
     log(msg);
 });
 
-bot.onText(/\/decode (.+)/, (msg, match) => {
+bot.onText(/^\/decode (.+)/, (msg, match) => {
     const chatId = msg.chat.id;
     const text = match[1];
     userState[chatId] = { text, action: 'decode' };
@@ -184,10 +188,10 @@ bot.on('callback_query', (query) => {
         const label = FORMAT_LABELS[format];
         const actionLabel = action === 'encode' ? 'Закодировано' : 'Декодировано';
 
-        bot.editMessageText(`${actionLabel} (${label}):\n\n\`${result}\``, {
+        bot.editMessageText(`${actionLabel} (${label}):\n\n<code>${escapeHtml(result)}</code>`, {
             chat_id: chatId,
             message_id: query.message.message_id,
-            parse_mode: 'Markdown'
+            parse_mode: 'HTML'
         });
 
         log(query.message, { format, action, result });
