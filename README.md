@@ -1,18 +1,22 @@
 <h1>Telegram Bot Encoder</h1>
 
 <h3>Инструкция:</h3>
-  - Установите node<br>
-  - Загрузите дополнительную библиотеку API 'node-telegram-bot-api'<br>
-  - Зарегестрируйте бота у bot-father в Телеграме<br>
-  - Измените токен в <b>bot.js</b><br><br>
-  
-  Для старта работы бота наберите в консоле:<br>
-    `>>> node bot.js`<br>
-  и бот начнет работу. Проверте его в Telegram.
+Подробное пошаговое руководство по запуску — в файле <a href="SETUP.md"><b>SETUP.md</b></a>.
+
+Кратко:
+<pre>
+git clone https://github.com/reix88/telegram-bot.git
+cd telegram-bot
+npm install
+cp .env.example .env   # затем впиши токен от @BotFather
+npm start
+</pre>
     
-<h3>Дополнение:</h3>
-  - Бота можно использовать для самых разных целей. По умолчанию, он умеет кодировать и декодировать текст в Банарный код.<br>
-  - Бот ведет историю его использования и никнеймы пользователей, которые им пользовалились в <b>log.txt</b>
+<h3>Возможности:</h3>
+  - Кодирование и декодирование текста в 5 форматах: <b>Binary, HEX, Base64, Morse, ROT13</b>.<br>
+  - Удобный выбор формата через inline-кнопки в чате.<br>
+  - Команды: <code>/start</code>, <code>/help</code>, <code>/encode &lt;текст&gt;</code>, <code>/decode &lt;код&gt;</code>.<br>
+  - Бот ведёт лог в <b>log.txt</b> (JSON-строки с временем, пользователем и текстом).
   
 <h3>Действующий бот в Телеграме:</h3>
   - Ссылка: <a href="https://t.me/bincode_bot">Encoder</a><br>
